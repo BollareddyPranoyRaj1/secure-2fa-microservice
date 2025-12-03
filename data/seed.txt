@@ -1,0 +1,20 @@
+import base64
+import pyotp  # pip install pyotp
+
+
+def generate_totp_code(hex_seed: str) -> str:
+    # 1) validate length
+    if len(hex_seed) != 64:
+        raise ValueError(f"Seed length is {len(hex_seed)}, expected 64")
+
+    # 2) hex -> bytes
+    seed_bytes = bytes.fromhex(hex_seed)
+
+    # 3) bytes -> base32 string
+    base32_seed = base64.b32encode(seed_bytes).decode("utf-8")
+
+    # 4) TOTP: SHA1, 30s, 6 digits (pyotp defaults)
+    totp = pyotp.TOTP(base32_seed)
+
+    # 5) current code
+    return totp.now()
