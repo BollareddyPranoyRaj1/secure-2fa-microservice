@@ -1,0 +1,6 @@
+encrypted_seed.txt
+cron_script.py
+__pycache__/
+*.pyc
+.env
+.DS_Store
